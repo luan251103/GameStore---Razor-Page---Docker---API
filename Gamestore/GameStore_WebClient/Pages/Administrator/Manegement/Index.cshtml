@@ -1,0 +1,439 @@
+﻿@page
+@model GameStore_WebClient.Pages.Administrator.Manegement.IndexModel
+@{
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="csrf-token" content="DnOQFjzFWSUiauzhg7PTqU8ZaHtLpOqemNzTCU4S">
+
+    <base />
+
+    <title>Shop game</title>
+    <meta name="description"
+        content="Wongstore.com chuy&ecirc;n cung cấp game bản quyền, steam wallet code, battle.net code,... gi&aacute; cực rẻ, giao dịch nhanh gọn, uy t&iacute;n với Fanpage chuẩn rating 5 sao.">
+    <link rel="canonical" href="index.html" />
+    <meta property="og:title" content="Wong's Store - Cửa hàng game bản quyền" />
+    <meta property="og:description"
+        content="Wongstore.com chuy&ecirc;n cung cấp game bản quyền, steam wallet code, battle.net code,... gi&aacute; cực rẻ, giao dịch nhanh gọn, uy t&iacute;n với Fanpage chuẩn rating 5 sao." />
+    <meta property="og:url" content="index.html" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:title" content="Wong's Store - Cửa hàng game bản quyền" />
+    <meta name="twitter:description"
+        content="Wongstore.com chuy&ecirc;n cung cấp game bản quyền, steam wallet code, battle.net code,... gi&aacute; cực rẻ, giao dịch nhanh gọn, uy t&iacute;n với Fanpage chuẩn rating 5 sao." />
+    <meta name="twitter:site" content="Wong's Store - Cửa hàng game bản quyền" />
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Tìm nút bằng ID
+            var myButton = document.getElementById("myButton");
+
+            // Kiểm tra xem nút có tồn tại không
+            if (myButton) {
+                // Sử dụng phương thức click() để bấm tự động nút
+                myButton.click();
+            }
+        });
+    </script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <!-- Thêm jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- Thêm DataTables và DataTables Bootstrap -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Khởi tạo DataTable và kích hoạt tính năng tìm kiếm
+            $('#example').DataTable({
+                searching: true // Kích hoạt tính năng tìm kiếm
+            });
+            $('#example2').DataTable({
+                searching: true // Kích hoạt tính năng tìm kiếm
+            });
+            $('#example3').DataTable({
+                searching: true // Kích hoạt tính năng tìm kiếm
+            });
+            $('#example4').DataTable({
+                searching: true // Kích hoạt tính năng tìm kiếm
+            });
+            $('#example5').DataTable({
+                searching: true // Kích hoạt tính năng tìm kiếm
+            });
+            $('#example6').DataTable({
+                searching: true // Kích hoạt tính năng tìm kiếm
+            });
+            $('#example7').DataTable({
+                searching: true // Kích hoạt tính năng tìm kiếm
+            });
+        });
+    </script>
+    <style>
+        .row.dt-row {
+            height: 500px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body style="background-image: url('upload/2/648bcb4905c7e.jpg')">
+
+    <div class="content-wrap" style="height: 1000px;">
+        </br>
+        </br>
+        </br>
+        </br>
+        </br>
+        
+
+        <!-- Game list -->
+        <div>
+            <div class="container youplay-store" style="width: 95%;">
+                <div class="isotope" style="margin-top: 30px;">
+
+
+                    <ul class="pagination isotope-options">
+                        
+                        
+                            <li data-filter="GameEnable"  id="myButton">
+                                <span>GameEnable</span>
+                            </li>
+                        
+                        <li data-filter="GameDisable">
+                            <span>GameDisable</span>
+
+                        </li>
+
+                       
+                        <li data-filter="GameWaiting">
+                            <span>GameWaiting</span>
+
+                        </li>
+                        <li data-filter="ProfileEnable">
+                            <span>ProfileEnable</span>
+                        </li>
+                        <li data-filter="ProfileDisable">
+                            <span>ProfileDisable</span>
+                        </li>
+                        <li data-filter="ProfileWaiting">
+                            <span>ProfileWaiting</span>
+                        </li>
+
+                    </ul>
+
+
+
+                    <div class="isotope-list row vertical-gutter">
+                        @if (Model != null)
+                                {
+                                    <div data-filters="ProfileWaiting" class="item col-lg-8 col-md-8 col-xs-8" style="width: 100%;">
+                                        <table id="example4" class="display table table-bordered table-hover table-white" style="width: 100%;">
+                                            <thead>
+                                            <tr>
+                                                <th>UseName</th>
+                                                <th>Email</th>
+                                                <th>Full Name</th>
+                                                <th>Gender</th>
+                                                <th>Birth Day</th>
+                                                <th>Money</th>
+                                                <th>Type</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                                <th></th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            @foreach (var item in Model.ProfilesW)
+                                            {
+                                                <tr>
+                                                    <td>@item.Username</td>
+                                                    <td>@item.Email</td>
+                                                    <td>@item.Fullname</td>
+                                                    <td>@item.Gender</td>
+                                                    <td>@item.Birthday</td>
+                                                    <td>@item.Money</td>
+                                                    <td>@item.Type</td>
+                                                    <td>@item.Status</td>
+                                                    <td>@item.Date</td>
+                                                    <td>
+                                                    <form method="post" asp-page-handler="AcceptP" asp-route-username="@item.Username">
+                                                        <button type="submit">Accept</button>
+                                                    </form>                                               
+                                                </td>
+                                                </tr>
+                                            }
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <h1>NO GAME FOUND</h1>
+                                }
+                        @if (Model != null)
+                                {
+                                    <div data-filters="ProfileDisable" class="item col-lg-8 col-md-8 col-xs-8" style="width: 100%;">
+                                        <table id="example4" class="display table table-bordered table-hover table-white" style="width: 100%;">
+                                            <thead>
+                                            <tr>
+                                                <th>UseName</th>
+                                                <th>Email</th>
+                                                <th>Full Name</th>
+                                                <th>Gender</th>
+                                                <th>Birth Day</th>
+                                                <th>Money</th>
+                                                <th>Type</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                                <th></th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            @foreach (var item in Model.ProfilesD)
+                                            {
+                                                <tr>
+                                                    <td>@item.Username</td>
+                                                    <td>@item.Email</td>
+                                                    <td>@item.Fullname</td>
+                                                    <td>@item.Gender</td>
+                                                    <td>@item.Birthday</td>
+                                                    <td>@item.Money</td>
+                                                    <td>@item.Type</td>
+                                                    <td>@item.Status</td>
+                                                    <td>@item.Date</td>
+                                                    <td>
+                                                    <form method="post" asp-page-handler="EnableP" asp-route-username="@item.Username">
+                                                        <button type="submit">Enable</button>
+                                                    </form>                                               
+                                                </td>
+                                                </tr>
+                                            }
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <h1>NO GAME FOUND</h1>
+                                }
+                        @if (Model != null)
+                                {
+                                    <div data-filters="ProfileEnable" class="item col-lg-8 col-md-8 col-xs-8" style="width: 100%;">
+                                        <table id="example4" class="display table table-bordered table-hover table-white" style="width: 100%;">
+                                            <thead>
+                                            <tr>
+                                                <th>UseName</th>
+                                                <th>Email</th>
+                                                <th>Full Name</th>
+                                                <th>Gender</th>
+                                                <th>Birth Day</th>
+                                                <th>Money</th>
+                                                <th>Type</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                                <th></th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            @foreach (var item in Model.Profiles)
+                                            {
+                                                <tr>
+                                                    <td>@item.Username</td>
+                                                    <td>@item.Email</td>
+                                                    <td>@item.Fullname</td>
+                                                    <td>@item.Gender</td>
+                                                    <td>@item.Birthday</td>
+                                                    <td>@item.Money</td>
+                                                    <td>@item.Type</td>
+                                                    <td>@item.Status</td>
+                                                    <td>@item.Date</td>
+                                                    <td>
+                                                    <form method="post" asp-page-handler="DisableP" asp-route-username="@item.Username">
+                                                        <button type="submit">Disable</button>
+                                                    </form>                                               
+                                                </td>
+                                                </tr>
+                                            }
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <h1>NO GAME FOUND</h1>
+                                }
+
+                        @if (Model != null)
+                        {
+                            <div data-filters="GameEnable" class="item col-lg-8 col-md-8 col-xs-8"
+                                style="width: 95%; height: 400px;">
+                                <table id="example" class="display table table-bordered table-hover table-white"
+                                    style="width: 100%;">
+                                    <thead>
+                                        <tr>
+                                            <th>GID</th>
+                                            <th>Game Name</th>
+                                            <th>Price</th>
+                                            <th>Date</th>
+                                            <th>Seller name</th>
+                                            <th>Status</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.Games)
+                                        {
+                                            <tr>
+                                                <td>@item.Gid</td>
+
+                                                <td>@item.GameName</td>
+                                                <td>@item.Price</td>
+                                                <td>@item.Date</td>
+                                                <td>@item.SellerName</td>
+                                                <td>@item.Status</td>
+                                                <td>
+                                                    <form method="post" asp-page-handler="Disable" asp-route-gid="@item.Gid">
+                                                        <button type="submit">Disable</button>
+                                                    </form>                                               
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        }
+                        else
+                        {
+                            <h1>NO GAME FOUND</h1>
+                        }
+                        <!--danh sach game noi bat-->
+                        
+                    
+
+
+                        @if (Model != null)
+                        {
+                            <div data-filters="GameDisable" class="item col-lg-8 col-md-8 col-xs-8"
+                                style="width: 95%; height: 400px;">
+                                <table id="example" class="display table table-bordered table-hover table-white"
+                                    style="width: 100%;">
+                                    <thead>
+                                        <tr>
+                                            <th>GID</th>
+                                            <th>Game Name</th>
+                                            <th>Picture</th>
+                                            <th>Date</th>
+                                            <th>Seller name</th>
+                                            <th>Status</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.GamesD)
+                                        {
+                                            <tr>
+                                                <td>@item.Gid</td>
+
+                                                <td>@item.GameName</td>
+                                                <td>@item.Price</td>
+                                                <td>@item.Date</td>
+                                                <td>@item.SellerName</td>
+                                                <td>@item.Status</td>
+                                                <td>
+                                                    <form method="post" asp-page-handler="Enable" asp-route-gid="@item.Gid">
+                                                        <button type="submit">Enable</button>
+                                                    </form>                                               
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        }
+                        else
+                        {
+                            <h1>NO GAME FOUND</h1>
+                        }
+                        <!--danh sach game noi bat-->
+                        
+                    
+
+
+                        @if (Model != null)
+                        {
+                            <div data-filters="GameWaiting" class="item col-lg-8 col-md-8 col-xs-8"
+                                style="width: 95%; height: 400px;">
+                                <table id="example" class="display table table-bordered table-hover table-white"
+                                    style="width: 100%;">
+                                    <thead>
+                                        <tr>
+                                            <th>GID</th>
+                                            <th>Game Name</th>
+                                            <th>Price</th>
+                                            <th>Date</th>
+                                            <th>Seller name</th>
+                                            <th>Status</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.GamesW)
+                                        {
+                                            <tr>
+                                                <td>@item.Gid</td>
+
+                                                <td>@item.GameName</td>
+                                                <td>@item.Price</td>
+                                                <td>@item.Date</td>
+                                                <td>@item.SellerName</td>
+                                                <td>@item.Status</td>
+                                                <td>
+                                                    <form method="post" asp-page-handler="Accept" asp-route-gid="@item.Gid">
+                                                        <button type="submit">Accept</button>
+                                                    </form>                                               
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        }
+                        else
+                        {
+                            <h1>NO GAME FOUND</h1>
+                        }
+                        <!--danh sach game noi bat-->
+                        
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="container" id="externalContent"></div>
+            </div>
+</body>
+
+</html>
+
+
+@section Scripts {
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

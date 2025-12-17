@@ -1,0 +1,44 @@
+﻿@page
+@model GameStore_WebClient.Pages.Administrator.Manegement.GameWaitListModel
+@{
+    ViewData["Title"] = "Danh sách game chờ duyệt";
+}
+<h2>Danh sách game chờ duyệt</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Tên Game</th>
+            <th>Giá</th>
+            <th>Trạng thái</th>
+            <th>Người bán</th>
+            <th>Ngày tạo</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var game in Model.Games)
+        {
+            <tr>
+                <td>@game.GameName</td>
+                <td>@game.Price</td>
+                <td>@game.Status</td>
+                <td>@game.SellerName</td>
+                <td>@game.Date.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <form method="post">
+                        <input type="hidden" name="gameId" value="@game.Gid" />
+                        <button type="submit" class="btn btn-success">Duyệt</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}

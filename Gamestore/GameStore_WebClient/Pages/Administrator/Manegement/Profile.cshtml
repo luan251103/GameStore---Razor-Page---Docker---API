@@ -1,0 +1,39 @@
+﻿@page
+@model GameStore_WebClient.Pages.Administrator.Manegement.ProfielModel
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+}
+
+<h2>Danh sách tài khoản</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên tài khoản</th>
+            <th>Email</th>
+            <th>Loại</th>
+            <th>Trạng thái</th>
+            <th>Số tiền</th>
+            <th>Ngày tạo</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Profiles)
+        {
+            <tr>
+                <td>@user.Username</td>
+                <td>@user.Email</td>
+                <td>@user.Type</td>
+                <td>@user.Status</td>
+                <td>@user.Money</td>
+                <td>@(user.Date.ToString("dd/MM/yyyy"))</td>
+                <td>
+                    <a class="btn btn-primary" asp-page="./Detail" asp-route-id="@user.Username">Chi tiết</a>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@user.Username" style="display:inline">
+                        <button class="btn btn-danger" onclick="return confirm('Xác nhận xóa?')">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,65 @@
+﻿@page
+@model GameStore_WebClient.Pages.Administrator.Manegement.ProfileWaitListModel
+@{
+    ViewData["Title"] = "Duyệt tài khoản Seller";
+}
+
+
+
+<h2>Danh sách Seller chờ duyệt</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Ngày tạo</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var seller in Model.SellersWaiting)
+        {
+            <tr>
+                <td>@seller.Username</td>
+                <td>@seller.Email</td>
+                <td>@seller.Date.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <form method="post" asp-page-handler="Approve" asp-route-username="@seller.Username">
+                        <button type="submit" class="btn btn-success">Duyệt</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<h2>Danh sách Seller bị vô hiệu hóa</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Ngày tạo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var seller in Model.SellersDeleted)
+        {
+            <tr style="color: red;">
+                <td>@seller.Username</td>
+                <td>@seller.Email</td>
+                <td>@seller.Date.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+
+
+
+
+

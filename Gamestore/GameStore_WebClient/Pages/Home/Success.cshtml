@@ -1,0 +1,42 @@
+﻿@page
+@model GameStore_WebClient.Pages.Home.SuccessModel
+@{
+}
+
+<div id="appvue">
+
+    <register-component></register-component>
+
+    <section class="youplay-banner banner-top youplay-banner-parallax full">
+        <div class="image" data-speed="0.4">
+            <img src="/upload/2/648bc7ed1119d.jpg" alt class="jarallax-img">
+        </div>
+        <div class="info">
+            <div class="container">
+                <div class="youplay-login">
+                    <div class="youplay-form text-center">
+                        <h1>Confirm</h1>
+                        @if (Model.successMessage != null)
+                        {
+                            <div class="alert" style="background-color: rgb(0, 255, 102)">
+                                <span class="closebtn" onclick="this.parentElement.style.display = 'none';">&times;</span>
+                                <strong>Lucky checked!</strong> @Model.successMessage
+
+                            </div>
+                        }
+                        <br />
+
+                        <a class="btn btn-default db" asp-page="/Home/Login">Login</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

@@ -1,0 +1,40 @@
+﻿@page
+@model IndexModel
+@{
+}
+<form method="post">
+	<div>
+		<p class="boxtitle">Library</p>
+		<div>
+			@if (Model.Games.Count() == 0)
+			{
+				<h1>NO CONTENT</h1>
+			}
+			else
+			{
+				@foreach (var item in Model.Games)
+				{
+					<div class="divbox">
+						<div class="boximage-wrapper">
+							<img src="~/upload/img/@item.Picture" alt="Image">
+						</div>
+						<div class="boxcontent">
+							<div class="itemname">@item.GameName</div>
+							<div class="itemdetail">
+								@foreach (var item2 in item.Cids)
+								{
+									<span>@item2.Cid</span>
+								}
+							</div>
+							<div class="itemdetail">By @item.SellerName</div>
+							<div class="boxbuttons">
+								<button type="submit" asp-page-handler="DownloadFile" asp-route-fileName="@item.DownloadFile">Download</button>
+							</div>
+						</div>
+					</div>
+				}
+			}
+		</div>
+	</div>
+</form>
+<link href="~/css/boxlist.css" rel="stylesheet" />

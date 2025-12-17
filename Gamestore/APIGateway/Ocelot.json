@@ -1,0 +1,397 @@
+{
+  "Routes": [
+    {
+      // Lấy toàn bộ danh sách game hiện đang được bán trên web
+      "DownstreamPathTemplate": "/api/GameInfo/GetAllGames",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/GetAllGames",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy top game mới nhất
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/GetNewGames",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/GetNewGames",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy top game được bán chạy nhất
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/GetTopSaleGames",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/GetTopSaleGames",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/GetGameByID/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/GetGameByID/{id}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy danh sách thể loại của game theo game id
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/GetCategoriesByGameID/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/GetCategoriesByGameID/{id}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy danh sách bình luận theo game id
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/GetFeedbackByGameID/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/GetFeedbackByGameID/{id}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Kiểm tra library???
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/CheckLibrary",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/CheckLibrary",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy Profile theo username
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/GetProfileByUsername/{username}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/GetProfileByUsername/{username}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy thư viện game theo username
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/GetUserLibraryByUsername/{username}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/GetUserLibraryByUsername/{username}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy danh sách game của seller theo seller name
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/GetSellerGamesBySellerName/{sellername}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/GetSellerGamesBySellerName/{sellername}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Tìm kiếm game theo tên (Cho chức năng search)
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/GetGamesByGameName/{gamename}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/GetGamesByGameName/{gamename}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy doanh thu theo thời gian của seller
+    {
+      "DownstreamPathTemplate": "/api/RevenueManagement/GetTimeRevenue/{sellerName}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/RevenueManagement/GetTimeRevenue/{sellerName}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy doanh thu theo thời gian của game
+    {
+      "DownstreamPathTemplate": "/api/RevenueManagement/GetGameRevenue",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/RevenueManagement/GetGameRevenue",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy tổng doanh thu của web
+    {
+      "DownstreamPathTemplate": "/api/RevenueManagement/GetWebTotalRevenue",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/RevenueManagement/GetWebTotalRevenue",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy danh sách người dùng theo type
+    {
+      "DownstreamPathTemplate": "/api/RevenueManagement/GetUserByType/{type}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/RevenueManagement/GetUserByType/{type}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy lịch sử nạp tiền theo username
+    {
+      "DownstreamPathTemplate": "/api/RevenueManagement/GetByMoneyHistoryUsername/{username}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/RevenueManagement/GetByMoneyHistoryUsername/{username}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    // Lấy danh lịch sử mua hàng
+    {
+      "DownstreamPathTemplate": "/api/RevenueManagement/GetCountLibrary/{username}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/RevenueManagement/GetCountLibrary/{username}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    //HAO
+    {
+      "DownstreamPathTemplate": "/api/Category/GetAllCategories",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 4000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/Category/GetAllCategories",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Category/GetCategoryByID/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 4000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/Category/GetCategoryByID/{id}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Category/GetCategoriesByGameID/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 4000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/Category/GetCategoriesByGameID/{id}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+     
+
+    {
+      "DownstreamPathTemplate": "/api/AdminGameWaitList/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5050
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/AdminGameWaitList/{everything}",
+      "UpstreamHttpMethod": [ "GET", "PUT" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/AdminProfileWaitList/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 6060
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/AdminProfileWaitList/{everything}",
+      "UpstreamHttpMethod": [ "GET", "PUT" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/AdminGameManement/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 7000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/AdminGameManement/{everything}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/AdminProfileManegement/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 7070
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/AdminProfileManegement/{everything}",
+      "UpstreamHttpMethod": [ "GET", "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/GameInfo/SearchGameByCategory/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 3000
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/GameInfo/SearchGameByCategory/{id}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Authentication/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 2003
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/Authentication/{everything}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE", "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/InformationProfile/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 2511
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/InformationProfile/{everything}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE", "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Library/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/Library/{everything}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE", "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/ManageGames/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5002
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/ManageGames/{everything}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE", "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Rate/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/Rate/{everything}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE", "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Wishlist/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "host.docker.internal",
+          "Port": 5004
+        }
+      ],
+      "UpstreamPathTemplate": "/apigateway/Wishlist/{everything}",
+      "UpstreamHttpMethod": [ "GET", "PUT", "DELETE", "POST" ]
+    }
+
+     
+  ]
+}
